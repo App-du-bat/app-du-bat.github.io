@@ -53,6 +53,15 @@
     var action = f.getAttribute('action') || location.href;
     e.preventDefault(); e.stopImmediatePropagation();
     if (/deconnexion/.test(action)) { location.href = D.base + '/'; return; }
+    if (/\/inscription\/?$/.test(new URL(action, location.href).pathname)) {
+      // « Créer mon compte » : on ouvre le compte tout neuf le plus proche des métiers cochés.
+      var picked = [].slice.call(f.querySelectorAll('input[name="trades[]"]:checked'));
+      if (!picked.length) { toast('Cochez au moins un métier.'); return; }
+      try { localStorage.setItem('demo-metiers', JSON.stringify(picked.map(function (i) { return i.parentNode.textContent.trim(); }))); } catch (err) {}
+      var toit = picked.every(function (i) { return ['couvreur', 'charpentier', 'zingueur'].indexOf(i.value) >= 0; });
+      location.href = D.base + (toit ? '/neuf-toit' : '/neuf') + '/bienvenue/';
+      return;
+    }
     if (method === 'GET') {
       var q = new URLSearchParams(new FormData(f)).toString();
       var target = new URL(action, location.href);
@@ -66,8 +75,14 @@
     var bar = document.createElement('div');
     bar.style.cssText = 'position:sticky;top:0;z-index:99998;background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b;padding:8px 12px;font:14px/1.4 system-ui,sans-serif;text-align:center';
     var metiers = []; try { metiers = JSON.parse(localStorage.getItem('demo-metiers') || '[]'); } catch (e) {}
-    var pour = metiers.length ? 'Visite pour : <strong>' + metiers.map(function (m) { return m.toLowerCase(); }).join(', ').replace(/[<>&]/g, '') + '</strong>' : 'Visite de démonstration';
+    var neuf = /^\/neuf/.test(D.acct);
+    var pour = neuf ? 'Première ouverture : compte tout neuf' : metiers.length ? 'Visite pour : <strong>' + metiers.map(function (m) { return m.toLowerCase(); }).join(', ').replace(/[<>&]/g, '') + '</strong>' : 'Visite de démonstration';
     bar.innerHTML = pour + ' · on peut tout regarder, rien n\'est enregistré. · <a href="' + D.base + '/" style="color:#78350f;font-weight:600">Changer</a>';
     document.body.insertBefore(bar, document.body.firstChild);
+    // Page d'inscription : métiers déjà choisis à l'accueil de la visite ; « Se connecter » ramène à l'accueil.
+    if (neuf) {
+      [].slice.call(document.querySelectorAll('input[name="trades[]"]')).forEach(function (i) { if (metiers.indexOf(i.parentNode.textContent.trim()) >= 0) { i.checked = true; } });
+      [].slice.call(document.querySelectorAll('a[href$="/connexion/"]')).forEach(function (a) { a.href = D.base + '/'; });
+    }
   });
 })();

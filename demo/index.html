@@ -3,7 +3,7 @@ body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;b
 main{max-width:640px;margin:24px;background:#fff;border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08)}h1{margin:0 0 8px;font-size:28px}h2{font-size:19px;margin:22px 0 10px}p{color:#4b5563}
 .m{display:flex;flex-wrap:wrap;gap:10px}.m label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid #d1d5db;border-radius:999px;cursor:pointer;user-select:none;font-weight:500}
 .m input{width:18px;height:18px;accent-color:#1d4ed8}.m label:has(input:checked){border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
-.c{display:block;margin:14px 0;padding:16px 18px;border:2px solid #1d4ed8;border-radius:12px;color:#1d4ed8;text-decoration:none;background:#fff;font:inherit;width:100%;text-align:left;cursor:pointer}.c:hover{background:#eff6ff}.c span{display:block;color:#4b5563;font-size:14px}
+.c{display:block;box-sizing:border-box;margin:14px 0;padding:16px 18px;border:2px solid #1d4ed8;border-radius:12px;color:#1d4ed8;text-decoration:none;background:#fff;font:inherit;width:100%;text-align:left;cursor:pointer}.c:hover{background:#eff6ff}.c span{display:block;color:#4b5563;font-size:14px}
 .go{background:#1d4ed8;color:#fff;text-align:center;font-weight:600}.go:hover{background:#1e40af}.go:disabled{background:#9ca3af;border-color:#9ca3af;cursor:not-allowed}
 .hint{min-height:1.5em;color:#1d4ed8;font-size:14px}small{display:block;margin-top:20px;color:#6b7280}</style></head><body><main><h1>Mes Apps du Bâtiment</h1>
 <p>Devis, factures, clients, planning et chantiers pour les artisans du bâtiment.</p>
@@ -11,7 +11,8 @@ main{max-width:640px;margin:24px;background:#fff;border-radius:16px;padding:32px
 <div class="m" id="metiers"><label><input type="checkbox" value="Couvreur"> Couvreur</label><label><input type="checkbox" value="Charpentier"> Charpentier</label><label><input type="checkbox" value="Zingueur"> Zingueur</label><label><input type="checkbox" value="Maçon"> Maçon</label><label><input type="checkbox" value="Plombier"> Plombier</label><label><input type="checkbox" value="Chauffagiste"> Chauffagiste</label><label><input type="checkbox" value="Électricien"> Électricien</label><label><input type="checkbox" value="Menuisier"> Menuisier</label><label><input type="checkbox" value="Plaquiste"> Plaquiste</label><label><input type="checkbox" value="Peintre"> Peintre</label><label><input type="checkbox" value="Carreleur"> Carreleur</label><label><input type="checkbox" value="Façadier"> Façadier</label><label><input type="checkbox" value="Paysagiste"> Paysagiste</label><label><input type="checkbox" value="Multiservice"> Multiservice</label></div>
 <p class="hint" id="hint"></p>
 <button class="c go" id="go" disabled>Entrer dans la visite</button>
-<small>Visite en lecture seule : on peut tout regarder, rien n'est enregistré ni envoyé. Les deux entreprises sont fictives.</small>
+<a class="c" href="/demo/neuf/inscription/"><strong>Ouvrir comme la première fois</strong><span>Créer son compte, puis découvrir l'application vide, comme un artisan qui vient de s'inscrire.</span></a>
+<small>Visite en lecture seule : on peut tout regarder, rien n'est enregistré ni envoyé. Les entreprises sont fictives.</small>
 <script>(function(){
 var T=["Couvreur","Charpentier","Zingueur"],A={"/bati":"Bâti Exemple","/val":"Couverture du Val"},B="/demo";
 var boxes=[].slice.call(document.querySelectorAll('#metiers input')),go=document.getElementById('go'),hint=document.getElementById('hint');
@@ -19,6 +20,6 @@ var saved=[];try{saved=JSON.parse(localStorage.getItem('demo-metiers')||'[]');}c
 boxes.forEach(function(b){b.checked=saved.indexOf(b.value)>=0;b.addEventListener('change',update);});
 function chosen(){return boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});}
 function target(c){return c.length&&c.every(function(m){return T.indexOf(m)>=0;})?'/val':'/bati';}
-function update(){var c=chosen();go.disabled=!c.length;hint.textContent=c.length?'Vous visiterez « '+A[target(c)]+' », une entreprise d\'exemple proche de vos métiers.':'';}
+function update(){var c=chosen();try{localStorage.setItem('demo-metiers',JSON.stringify(c));}catch(e){}go.disabled=!c.length;hint.textContent=c.length?'Vous visiterez « '+A[target(c)]+' », une entreprise d\'exemple proche de vos métiers.':'';}
 go.addEventListener('click',function(){var c=chosen();if(!c.length)return;try{localStorage.setItem('demo-metiers',JSON.stringify(c));}catch(e){}location.href=B+target(c)+'/';});
 update();})();</script></main></body></html>
