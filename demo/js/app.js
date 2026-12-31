@@ -14,6 +14,38 @@
     });
   });
 
+  // Choix clair / sombre du menu Plus (téléphone) : vide = comme le téléphone.
+  document.querySelectorAll('[data-theme-pref]').forEach(function (select) {
+    try { select.value = localStorage.getItem('theme') || ''; } catch (e) { /* ignoré */ }
+    select.addEventListener('change', function () {
+      var root = document.documentElement;
+      if (select.value === 'light' || select.value === 'dark') {
+        root.setAttribute('data-theme', select.value);
+        try { localStorage.setItem('theme', select.value); } catch (e) { /* ignoré */ }
+      } else {
+        root.removeAttribute('data-theme');
+        try { localStorage.removeItem('theme'); } catch (e) { /* ignoré */ }
+      }
+    });
+  });
+
+  // Barre du haut (téléphone) : fond en verre dès qu'on fait défiler, et petit titre
+  // quand le grand titre de la page sort de l'écran (comme sur iPhone).
+  (function () {
+    var bar = document.querySelector('[data-topbar]');
+    if (!bar) { return; }
+    var onScroll = function () { bar.classList.toggle('is-scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    var slot = bar.querySelector('[data-topbar-title]');
+    var title = document.querySelector('.main h1');
+    if (!slot || !title || !('IntersectionObserver' in window)) { return; }
+    slot.textContent = title.textContent.replace(/\s+/g, ' ').trim();
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle('show-title', !entries[0].isIntersecting && entries[0].boundingClientRect.top < 60);
+    }, { rootMargin: '-60px 0px 0px 0px' }).observe(title);
+  })();
+
   // Listes à cocher (« Tout cocher », « Tout décocher ») : data-check-all / data-check-none = sélecteur de la liste ;
   // [data-check-count] dans la liste affiche le nombre de cases cochées.
   document.querySelectorAll('[data-check-all], [data-check-none]').forEach(function (button) {

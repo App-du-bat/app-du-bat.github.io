@@ -1541,3 +1541,200 @@ input[type="number"]:focus, input[type="date"]:focus, input[type="month"]:focus,
 .post-details > summary { cursor: pointer; font-weight: 600; }
 .wp-link { margin: 0 0 1rem; padding: .875rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--accent-soft); }
 .wp-link .icon { vertical-align: -3px; }
+
+/* =====================================================================
+   Style iPhone (règles d'Apple, iOS 26) : fond gris clair, blocs blancs bien arrondis,
+   texte de 17 points et grands titres sur téléphone, barre du bas flottante en verre,
+   « Nouveau » en haut à droite, noir véritable en mode sombre.
+   Placé en fin de fichier : remplace l'apparence des règles ci-dessus sans toucher aux pages.
+   ===================================================================== */
+
+:root {
+  --surface: #FFFFFF;
+  --surface-2: #F2F2F7;
+  --border: #D1D1D6;
+  --text-muted: #6C6C70;
+  --separator: rgba(60, 60, 67, .18);
+  --card-edge: rgba(60, 60, 67, .08);
+  --fill: rgba(118, 118, 128, .12);
+  --seg-active: #FFFFFF;
+  --glass: rgba(255, 255, 255, .72);
+  --glass-bar: rgba(242, 242, 247, .78);
+  --glass-border: rgba(255, 255, 255, .9);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, .10), 0 1px 3px rgba(0, 0, 0, .06);
+  --radius: 22px;
+  --radius-sm: 12px;
+  --bottom-nav-h: 72px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --surface: #1C1C1E; --surface-2: #2C2C2E; --border: #3A3A3C; --text: #FFFFFF; --text-muted: #AEAEB2;
+    --nav-bg: #1C1C1E; --separator: rgba(84, 84, 88, .6); --card-edge: rgba(255, 255, 255, .06); --fill: rgba(118, 118, 128, .24);
+    --seg-active: #636366; --glass: rgba(44, 44, 48, .72); --glass-bar: rgba(0, 0, 0, .72); --glass-border: rgba(255, 255, 255, .14);
+    --glass-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #1C1C1E; --surface-2: #2C2C2E; --border: #3A3A3C; --text: #FFFFFF; --text-muted: #AEAEB2;
+  --nav-bg: #1C1C1E; --separator: rgba(84, 84, 88, .6); --card-edge: rgba(255, 255, 255, .06); --fill: rgba(118, 118, 128, .24);
+  --seg-active: #636366; --glass: rgba(44, 44, 48, .72); --glass-bar: rgba(0, 0, 0, .72); --glass-border: rgba(255, 255, 255, .14);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+}
+
+/* ---------- Blocs, listes, tuiles ---------- */
+.card { border-color: var(--card-edge); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+.list { border-color: var(--card-edge); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+.list li + li, .stat-list li, .table th, .table td, .sheet-list a, .sheet-list button { border-color: var(--separator); }
+.kpi-tile { border-color: var(--card-edge); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); border-radius: var(--radius); }
+.shortcut, .sheet-item, .quick-action { border-radius: 18px; }
+.quick-action { border-color: var(--card-edge); }
+.photo-tile, .line { border-radius: 18px; }
+.planning-day { border-radius: 18px; }
+.planning-day:not(.is-today) { border-color: var(--card-edge); }
+
+/* ---------- Boutons : capsules, à plat ---------- */
+.btn { border-radius: 999px; }
+.btn:not(.btn-secondary):not(.btn-danger-outline):not(.btn-danger) { box-shadow: none; }
+.btn-secondary { background: var(--fill); border-color: transparent; }
+.btn-secondary:hover { border-color: transparent; filter: brightness(.97); }
+.btn-sm { position: relative; }
+.btn-sm::after, .icon-btn-sm::after, .chip::after { content: ""; position: absolute; inset: -4px 0; }
+.icon-btn-sm, .chip { position: relative; }
+.icon-btn { width: 44px; height: 44px; }
+.icon-btn-sm { width: 34px; height: 34px; }
+.icon-btn-sm::after { inset: -5px; }
+.chip { min-height: 36px; display: inline-flex; align-items: center; gap: .25rem; }
+
+/* ---------- Champs ---------- */
+input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"],
+input[type="number"], input[type="search"], input[type="date"], input[type="month"], input[type="time"], input[type="datetime-local"], select, textarea {
+  border-radius: var(--radius-sm);
+}
+.search-field { border-radius: var(--radius-sm); background: var(--fill); border-color: transparent; }
+
+/* ---------- Choix Devis / Factures : pastille blanche sur fond gris ---------- */
+.segmented { background: var(--fill); border: 0; padding: 2px; gap: 2px; }
+.segmented a { min-height: 40px; padding: .375rem .625rem; color: var(--text); }
+.segmented a.is-active { background: var(--seg-active); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .04); }
+.segmented a.is-active .icon .duo { fill: var(--brand-accent); opacity: .5; }
+
+/* ---------- Fenêtres qui montent du bas ---------- */
+dialog.sheet { border-radius: 32px 32px 0 0; }
+@media (min-width: 900px) { dialog.sheet { border-radius: 28px; } }
+dialog.sheet::backdrop { background: rgba(0, 0, 0, .35); }
+@media (max-width: 899px) {
+  dialog.sheet::before { width: 36px; height: 5px; margin: -.375rem auto .75rem; background: color-mix(in srgb, var(--text-muted) 45%, transparent); }
+}
+.sheet-item { border: 0; background: var(--surface-2); box-shadow: none; }
+
+/* ---------- Bouton « Retour » : capsule en verre ---------- */
+.back-link {
+  margin: 0 0 .5rem; padding: 0 1rem 0 .625rem; color: var(--text);
+  background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+}
+.back-link:hover { background: var(--glass); filter: brightness(.98); }
+.back-link .icon { color: var(--accent-strong); }
+
+/* ---------- Ordinateur : barre du haut inchangée (couleur de l'entreprise), « Nouveau » reste dans le menu de gauche ---------- */
+.topbar .top-new, .topbar-title { display: none; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 899px) {
+  body { font-size: 17px; line-height: 1.4; }
+  input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"],
+  input[type="number"], input[type="search"], input[type="date"], input[type="month"], input[type="time"], input[type="datetime-local"], select, textarea {
+    font-size: 17px;
+  }
+
+  /* Grands titres (34 points), titres de blocs (20 points). */
+  .main h1 { font-size: 2.125rem; line-height: 1.2; letter-spacing: .01em; overflow-wrap: break-word; }
+  .main .client-head h1 { font-size: 1.75rem; }
+  .main h2 { font-size: 1.25rem; line-height: 1.25; }
+  .section-title { margin: 1.5rem .25rem .5rem; font-size: 1.25rem; color: var(--text); }
+
+  /* Barre du haut : claire comme la page, en verre dès qu'on fait défiler. */
+  .topbar {
+    gap: .5rem; min-height: 60px; padding: .5rem 1rem;
+    background: var(--bg); color: var(--text); box-shadow: none;
+    transition: background-color .2s ease, box-shadow .2s ease;
+  }
+  .topbar.is-scrolled { background: var(--glass-bar); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 0 var(--separator); }
+  .topbar .brand-name { color: var(--text); transition: opacity .2s ease; }
+  .topbar .icon-btn {
+    width: 44px; height: 44px; color: var(--text);
+    background: var(--glass); border: 1px solid var(--glass-border); box-shadow: 0 4px 16px rgba(0, 0, 0, .10);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  }
+  .topbar .icon-btn:hover { background: var(--glass); }
+  .topbar .theme-toggle { display: none; }
+  .topbar .top-new {
+    display: inline-grid; background: var(--brand-accent); color: var(--on-accent); border-color: transparent;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-accent) 35%, transparent);
+  }
+  .topbar .top-new:hover { background: var(--brand-accent); filter: brightness(.95); }
+  .topbar .top-new .icon { width: 24px; height: 24px; }
+  .topbar-title {
+    display: block; position: absolute; left: 50%; transform: translateX(-50%); max-width: calc(100% - 232px);
+    font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .topbar.show-title .topbar-title { opacity: 1; }
+  .topbar.show-title .brand-name { opacity: 0; }
+
+  /* Barre du bas : capsule flottante en verre + rond « Rechercher ». */
+  .bottom-nav {
+    display: flex; align-items: flex-end; gap: 8px; height: auto;
+    padding: 0 16px max(10px, calc(env(safe-area-inset-bottom) - 13px));
+    background: none; border: 0; box-shadow: none; pointer-events: none;
+  }
+  .bottom-nav::before {
+    content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 110px; pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 0%, transparent), color-mix(in srgb, var(--bg) 88%, transparent) 75%);
+  }
+  .tab-bar, .tab-search {
+    pointer-events: auto; height: 62px; color: var(--text);
+    background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  }
+  .tab-bar { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: 31px; }
+  .bottom-nav .tab-bar a, .bottom-nav .tab-bar button {
+    min-width: 0; gap: 2px; padding: 0 2px; border-radius: 27px; color: var(--text);
+    font-size: .6875rem; font-weight: 600; line-height: 1.1;
+  }
+  .bottom-nav .tab-bar .is-active { background: var(--fill); color: var(--accent-strong); font-weight: 700; }
+  .bottom-nav .tab-bar a .icon, .bottom-nav .tab-bar button .icon, :root[data-big] .bottom-nav .tab-bar .icon { width: 26px; height: 26px; padding: 0; border-radius: 0; background: none; }
+  .bottom-nav .tab-bar .is-active .icon { background: none; }
+  .tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab-search { flex: none; display: grid; place-items: center; width: 62px; border-radius: 50%; text-decoration: none; }
+  .tab-search.is-active { color: var(--accent-strong); }
+  .bottom-nav .tab-search .icon { width: 26px; height: 26px; padding: 0; border-radius: 0; background: none; }
+  :root[data-big] .tab-bar, :root[data-big] .tab-search { height: 70px; }
+  :root[data-big] .tab-search { width: 70px; }
+  :root[data-big] .bottom-nav .tab-bar .icon { width: 30px; height: 30px; }
+
+  /* Barres d'actions au-dessus de la barre du bas : capsule flottante, sans la marge du gros bouton « + » d'avant. */
+  .quick-bar {
+    left: 16px; right: 16px; bottom: calc(var(--bottom-nav-h) + 6px + max(0px, calc(env(safe-area-inset-bottom) - 23px)));
+    padding: 6px; border: 1px solid var(--glass-border); border-radius: 30px;
+    background: var(--glass); box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  }
+  .quick-bar-spacer { height: 72px; }
+  .sticky-actions { padding-bottom: .75rem; bottom: calc(var(--bottom-nav-h) + max(0px, calc(env(safe-area-inset-bottom) - 23px))); }
+
+  /* Menu Plus : le choix (clair / sombre, GPS) passe sous son nom, sur toute la largeur. */
+  .nav-pref { flex-wrap: wrap; white-space: nowrap; }
+  .nav-pref select { flex: 1 1 100%; max-width: none; margin-left: 0; }
+  .sheet-footer .btn { font-size: 1rem; white-space: nowrap; padding-inline: .75rem; }
+}
+
+/* Navigateurs sans effet verre : fond plein. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root { --glass: var(--surface); --glass-bar: var(--bg); }
+}
+
+/* Aperçu de la barre du bas (Réglages → Mon affichage). */
+.bottom-nav-preview { display: flex; align-items: center; gap: .5rem; }
+.bottom-nav-preview .display-preview { flex: 1; min-width: 0; border-radius: 999px; border-color: var(--card-edge); box-shadow: var(--glass-shadow); }
+.search-preview { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: var(--surface); border: 1px solid var(--card-edge); box-shadow: var(--glass-shadow); }
